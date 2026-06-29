@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A focused OAVS TGT Science study hub with chapter-wise books, an interactive periodic table and global search." />
+  <title>The Study Room — OAVS TGT Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" data-page-link="home" aria-label="The Study Room home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>The Study Room</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="global-search-trigger" type="button" data-open-search aria-haspopup="dialog" aria-label="Search the entire study hub">
+        <span aria-hidden="true">⌕</span>
+        <span class="search-trigger-text">Search topics, books & elements</span>
+        <kbd>⌘ K</kbd>
+      </button>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home" data-page-link="home">Home</a>
+        <a href="#updates" data-page-link="updates">Updates</a>
+      </nav>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode" title="Toggle dark mode">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="app-page is-active" id="home" data-page="home" aria-labelledby="home-title">
+      <div class="home-intro section-shell reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> OAVS TGT SCIENCE · STUDY DESK</p>
+        <h1 id="home-title">Open the book.<br /><em>Start the chapter.</em></h1>
+        <p>A quiet desk for the material that matters: clear sources, exact chapter references, and one place to find anything quickly.</p>
+        <div class="intro-actions">
+          <button class="button button-primary" type="button" data-open-page="syllabus" data-study-tab="chemistry">Open syllabus map <span aria-hidden="true">↗</span></button>
+          <button class="text-action" type="button" data-open-search>Search everything <span aria-hidden="true">⌕</span></button>
+        </div>
+      </div>
+
+      <section class="home-books section-shell" aria-labelledby="home-books-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">STARTING SHELF</p>
+            <h2 id="home-books-title">Topics to begin with.</h2>
+          </div>
+          <p>Each topic keeps every relevant reading together: exact book, chapter and its own open button. No missing second source.</p>
+        </div>
+        <div class="book-grid" id="homeBookGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="periodic-home section-shell reveal" id="periodicSection" aria-labelledby="periodic-title">
+        <div class="periodic-topline">
+          <div>
+            <p class="eyebrow neon-eyebrow">CHEMISTRY TOOL</p>
+            <h2 id="periodic-title">Periodic table, <em>lit up.</em></h2>
+            <p>Choose an element for atomic mass, position, classification, a quick study fact and a colour swatch.</p>
+          </div>
+          <button class="periodic-search-button" type="button" data-open-search data-search-seed="periodic table">Search an element <span aria-hidden="true">⌕</span></button>
+        </div>
+        <div class="periodic-legend" aria-label="Periodic table legend">
+          <span><i class="legend-dot alkali-metal"></i>Alkali</span>
+          <span><i class="legend-dot transition-metal"></i>Transition</span>
+          <span><i class="legend-dot nonmetal"></i>Non-metal</span>
+          <span><i class="legend-dot metalloid"></i>Metalloid</span>
+          <span><i class="legend-dot noble-gas"></i>Noble gas</span>
+          <span><i class="legend-dot lanthanide"></i>Lanthanide</span>
+        </div>
+        <div class="periodic-layout">
+          <div class="periodic-scroll" tabindex="0" aria-label="Interactive periodic table. Select an element for details.">
+            <div class="periodic-grid" id="periodicGrid"></div>
+          </div>
+          <aside class="element-card" id="elementCard" aria-live="polite" tabindex="-1"></aside>
+        </div>
+        <p class="periodic-note">Masses in square brackets are mass numbers for elements without a standard atomic weight. The colour spot is an illustrative study swatch; real appearance varies by form and surface.</p>
+      </section>
+    </section>
+
+    <section class="app-page" id="syllabus" data-page="syllabus" aria-labelledby="syllabus-title" hidden>
+      <div class="section-shell syllabus-header reveal">
+        <button class="back-link" type="button" data-open-page="home"><span aria-hidden="true">←</span> Back to study desk</button>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> OAVS TGT SCIENCE · TOPIC MAP</p>
+        <h1 id="syllabus-title">Syllabus, one clear lane at a time.</h1>
+        <p>Choose a section. Every topic carries all relevant reading as separate, named book rows with its exact chapter or coverage beside it.</p>
+      </div>
+
+      <div class="section-shell tab-wrap reveal">
+        <div class="study-tabs" role="tablist" aria-label="Syllabus sections">
+          <button class="study-tab is-active" type="button" role="tab" aria-selected="true" data-study-tab="general-paper">General paper</button>
+          <button class="study-tab" type="button" role="tab" aria-selected="false" data-study-tab="chemistry">Chemistry</button>
+          <button class="study-tab" type="button" role="tab" aria-selected="false" data-study-tab="biology">Biology</button>
+          <button class="study-tab" type="button" role="tab" aria-selected="false" data-study-tab="environment-food">Environment</button>
+          <button class="study-tab" type="button" role="tab" aria-selected="false" data-study-tab="teaching-methodology">Teaching methodology</button>
+          <button class="study-tab" type="button" role="tab" aria-selected="false" data-study-tab="books">Books & sources</button>
+        </div>
+      </div>
+
+      <div class="section-shell syllabus-content">
+        <aside class="study-caution reveal">
+          <span aria-hidden="true">i</span>
+          <p><strong>Study map, not notification.</strong> This organises the supplied preparation syllabus. Verify active recruitment dates, eligibility and the final syllabus through the official OAVS noticeboard.</p>
+        </aside>
+
+        <div id="syllabusLanes" class="syllabus-lanes" aria-live="polite"></div>
+
+        <section class="books-panel" id="booksPanel" hidden aria-labelledby="books-title">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">THE BOOK SHELF</p>
+              <h2 id="books-title">All books and sources.</h2>
+            </div>
+            <p>Full titles, exact chapters/coverage, status and a separate open button for every resource.</p>
+          </div>
+          <div class="resource-toolbar">
+            <div class="filter-row" id="filterRow" role="group" aria-label="Filter books and sources"></div>
+            <p class="resource-count" id="resourceCount" aria-live="polite"></p>
+          </div>
+          <div class="resource-grid" id="resourceGrid" aria-live="polite"></div>
+          <p class="resource-empty" id="resourceEmpty" hidden>No source matched that filter.</p>
+        </section>
+
+        <section class="all-the-best reveal" aria-labelledby="wish-title">
+          <div>
+            <p class="eyebrow">FOR THE HARD DAYS</p>
+            <h2 id="wish-title">All the best, <em>really.</em></h2>
+            <p>One topic. One named book. One proper break. You do not need to know everything today—you only need to keep returning to the work.</p>
+          </div>
+          <span class="wish-star" aria-hidden="true">✦</span>
+        </section>
+      </div>
+    </section>
+
+    <section class="app-page" id="updates" data-page="updates" aria-labelledby="updates-title" hidden>
+      <div class="section-shell updates-header reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> OFFICIAL WATCHLIST</p>
+        <h1 id="updates-title">Updates, kept separate.</h1>
+        <p>Use this page only for official notices and confirmation checks. The study desk stays distraction-free.</p>
+      </div>
+      <div class="section-shell">
+        <aside class="study-caution reveal">
+          <span aria-hidden="true">i</span>
+          <p><strong>Always open the official page.</strong> The hub does not auto-fetch notices. Confirm every recruitment date, vacancy, eligibility condition and notification at source.</p>
+        </aside>
+        <div class="updates-grid" id="updatesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made as a study companion — fewer tabs, clearer notes, gentler days.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="search-dialog" id="searchDialog" role="dialog" aria-modal="true" aria-labelledby="globalSearchTitle" hidden>
+    <div class="search-dialog-backdrop" data-close-search></div>
+    <section class="search-dialog-panel">
+      <div class="search-dialog-heading">
+        <div>
+          <p class="eyebrow">GLOBAL SEARCH</p>
+          <h2 id="globalSearchTitle">Find it once. Reach it directly.</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-search aria-label="Close search">×</button>
+      </div>
+      <label class="global-search-field" for="globalSearchInput">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="globalSearchInput" placeholder="Try: pH, hydrocarbons, life processes, sodium, Bloom taxonomy…" autocomplete="off" />
+        <kbd>Esc</kbd>
+      </label>
+      <p class="search-hint" id="globalSearchHint">Searches syllabus topics, every named book/source and all 118 elements.</p>
+      <div class="global-results" id="globalResults" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="resources.js"></script>
+  <script src="syllabus.js"></script>
+  <script src="periodic-table.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
